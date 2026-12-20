@@ -41,5 +41,5 @@ jobs:
       - name: "Docker Pull and Restart Docker"
         run: |
           ssh ubuntu@$SERVER_IP -i pem.pem 'sudo docker pull madhusudanbhattarai/portfolio'
-          ssh ubuntu@$SERVER_IP -i pem.pem 'sudo docker stop myportfolio && docker rm myportfolio'
+          ssh ubuntu@$SERVER_IP -i pem.pem 'sudo docker stop myportfolio && sudo docker rm myportfolio'
           ssh ubuntu@$SERVER_IP -i pem.pem 'sudo docker run --name myportfolio -p 80:80 -d madhusudanbhattarai/portfolio'
